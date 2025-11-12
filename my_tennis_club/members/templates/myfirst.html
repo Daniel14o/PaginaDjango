@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django - Framework Web de Python</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background-color: #0c4b33;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background-color: #44b78b;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav li {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.2);
+        }
+
+        nav li:last-child {
+            border-right: none;
+        }
+
+        nav button {
+            color: white;
+            background: none;
+            border: none;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 1rem;
+            padding: 1rem 0.5rem;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        nav button:hover {
+            background-color: #0c4b33;
+        }
+
+        nav button.active {
+            background-color: #0c4b33;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            min-height: 60vh;
+        }
+
+        .content-section {
+            display: none;
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid #0c4b33;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #0c4b33;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #44b78b;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background-color: #e8f5e9;
+            padding: 1rem;
+            border-left: 4px solid #44b78b;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .company-card {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .company-logo {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .company-name {
+            font-weight: bold;
+            color: #0c4b33;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-description {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        footer {
+            background-color: #0c4b33;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            nav button {
+                font-size: 0.9rem;
+                padding: 0.8rem 0.3rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DJANGO</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><button class="nav-btn active" data-section="que-es">¿Qué es Django?</button></li>
+            <li><button class="nav-btn" data-section="funcion">Función de Django</button></li>
+            <li><button class="nav-btn" data-section="estructura">Estructura Django</button></li>
+            <li><button class="nav-btn" data-section="ventajas">Ventajas</button></li>
+            <li><button class="nav-btn" data-section="desventajas">Desventajas</button></li>
+            <li><button class="nav-btn" data-section="ejemplos">Ejemplos</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div id="que-es" class="content-section active">
+            <h2>¿Qué es Django?</h2>
+            <p>
+                Django es un framework web de alto nivel escrito en Python que fomenta el desarrollo rápido y el diseño limpio y pragmático. Fue creado en 2003 por Adrian Holovaty y Simon Willison mientras trabajaban en el periódico Lawrence Journal-World, y fue liberado públicamente bajo licencia BSD en 2005.
+            </p>
+            <p>
+                El nombre Django proviene del guitarrista de jazz Django Reinhardt, reflejando la filosofía del framework de crear algo elegante y eficiente. Django se construye sobre el principio de "baterías incluidas", lo que significa que proporciona casi todo lo que un desarrollador necesita para construir aplicaciones web completas.
+            </p>
+            <div class="highlight">
+                "Django te permite construir aplicaciones web de manera más rápida y con menos código."
+            </div>
+        </div>
+
+        <div id="funcion" class="content-section">
+            <h2>Función de Django</h2>
+            <p>
+                La función principal de Django es facilitar la creación de sitios web complejos y basados en bases de datos de manera rápida y eficiente. Django se encarga de gran parte de las complejidades del desarrollo web, permitiendo a los desarrolladores concentrarse en escribir su aplicación sin necesidad de reinventar la rueda.
+            </p>
+            <p>
+                Entre sus funciones principales se encuentran:
+            </p>
+            <ul>
+                <li><strong>ORM (Object-Relational Mapping):</strong> Permite interactuar con la base de datos usando código Python en lugar de SQL.</li>
+                <li><strong>Sistema de plantillas:</strong> Facilita la creación de interfaces HTML dinámicas.</li>
+                <li><strong>Sistema de autenticación:</strong> Maneja usuarios, grupos, permisos y sesiones basadas en cookies.</li>
+                <li><strong>Panel de administración automático:</strong> Genera automáticamente una interfaz administrativa para gestionar el contenido.</li>
+                <li><strong>Manejo de formularios:</strong> Simplifica la creación, validación y procesamiento de formularios.</li>
+                <li><strong>Seguridad:</strong> Protege contra vulnerabilidades comunes como SQL injection, XSS y CSRF.</li>
+            </ul>
+        </div>
+
+        <div id="estructura" class="content-section">
+            <h2>Estructura de Django</h2>
+            <p>
+                Django sigue el patrón arquitectónico MTV (Model-Template-View), que es una variación del clásico MVC (Model-View-Controller). La estructura básica de un proyecto Django incluye:
+            </p>
+            <ul>
+                <li><strong>Modelos (Models):</strong> Definen la estructura de la base de datos. Cada modelo es una clase Python que representa una tabla en la base de datos.</li>
+                <li><strong>Vistas (Views):</strong> Contienen la lógica de negocio de la aplicación. Procesan las peticiones del usuario y devuelven respuestas.</li>
+                <li><strong>Plantillas (Templates):</strong> Son archivos HTML que definen cómo se presenta la información al usuario.</li>
+                <li><strong>URLs:</strong> Sistema de enrutamiento que mapea las URLs a las vistas correspondientes.</li>
+                <li><strong>Aplicaciones:</strong> Django organiza el código en aplicaciones reutilizables que pueden ser compartidas entre proyectos.</li>
+                <li><strong>Settings:</strong> Archivo de configuración central que controla todos los aspectos del proyecto.</li>
+            </ul>
+            <p>
+                Esta estructura modular permite crear aplicaciones escalables y mantenibles, donde cada componente tiene una responsabilidad claramente definida.
+            </p>
+        </div>
+
+        <div id="ventajas" class="content-section">
+            <h2>Ventajas de Django</h2>
+            <ul>
+                <li><strong>Desarrollo rápido:</strong> Las herramientas y convenciones de Django permiten crear aplicaciones funcionales en poco tiempo.</li>
+                <li><strong>Completo:</strong> Incluye todo lo necesario para desarrollo web, desde ORM hasta autenticación.</li>
+                <li><strong>Seguro:</strong> Protege contra las vulnerabilidades más comunes por defecto.</li>
+                <li><strong>Escalable:</strong> Usado por sitios de alto tráfico como Instagram y Pinterest.</li>
+                <li><strong>Versátil:</strong> Adecuado para proyectos de cualquier tamaño, desde blogs simples hasta aplicaciones empresariales complejas.</li>
+                <li><strong>Excelente documentación:</strong> Una de las documentaciones más completas y claras del ecosistema Python.</li>
+                <li><strong>Gran comunidad:</strong> Amplia comunidad de desarrolladores que contribuyen con paquetes y soporte.</li>
+                <li><strong>Python:</strong> Aprovecha la simplicidad y legibilidad de Python.</li>
+                <li><strong>DRY (Don't Repeat Yourself):</strong> Promueve la reutilización de código y reduce la redundancia.</li>
+                <li><strong>Panel de administración:</strong> Interfaz administrativa generada automáticamente.</li>
+            </ul>
+        </div>
+
+        <div id="desventajas" class="content-section">
+            <h2>Desventajas de Django</h2>
+            <ul>
+                <li><strong>Curva de aprendizaje:</strong> Puede ser intimidante para principiantes debido a su amplio conjunto de características.</li>
+                <li><strong>Monolítico:</strong> La filosofía "baterías incluidas" puede resultar excesiva para proyectos muy simples.</li>
+                <li><strong>ORM limitado:</strong> Para consultas muy complejas, a veces es necesario escribir SQL directamente.</li>
+                <li><strong>Estructura rígida:</strong> La convención sobre configuración puede ser limitante en algunos casos específicos.</li>
+                <li><strong>No ideal para proyectos pequeños:</strong> Puede ser excesivo para aplicaciones muy simples o microservicios.</li>
+                <li><strong>Rendimiento:</strong> Python no es el lenguaje más rápido, aunque Django está bien optimizado.</li>
+                <li><strong>Actualización de versiones:</strong> Los cambios entre versiones mayores pueden requerir actualizaciones significativas del código.</li>
+                <li><strong>Acoplamiento:</strong> Los componentes de Django están bastante integrados entre sí.</li>
+            </ul>
+        </div>
+
+        <div id="ejemplos" class="content-section">
+            <h2>Ejemplos de Uso de Django</h2>
+            <p>
+                Django es utilizado por numerosas empresas y organizaciones de renombre mundial. Algunos ejemplos destacados incluyen:
+            </p>
+            
+            <div class="companies-grid">
+                <div class="company-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="company-logo">
+                    <div class="company-name">Instagram</div>
+                    <div class="company-description">La red social de fotografía más popular del mundo maneja millones de usuarios con Django.</div>
+                </div>
+
+                <div class="company-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Pinterest-logo.png" alt="Pinterest" class="company-logo">
+                    <div class="company-name">Pinterest</div>
+                    <div class="company-description">Plataforma de descubrimiento visual que gestiona contenido masivo.</div>
+                </div>
+
+                <div class="company-card">
+                    <img src="https://images.icon-icons.com/2429/PNG/512/firefox_logo_icon_147288.png" alt="Mozilla" class="company-logo">
+                    <div class="company-name">Mozilla</div>
+                    <div class="company-description">Varios proyectos de Mozilla, incluyendo partes de su sitio web principal.</div>
+                </div>
+
+
+                <div class="company-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" alt="Spotify" class="company-logo">
+                    <div class="company-name">Spotify</div>
+                    <div class="company-description">Utiliza Django para algunas de sus funcionalidades internas.</div>
+                </div>
+
+                <div class="company-card">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA" class="company-logo">
+                    <div class="company-name">NASA</div>
+                    <div class="company-description">Emplea Django para varios de sus proyectos web.</div>
+                </div>
+
+                <div class="company-card">
+                    <img src="https://1000marcas.net/wp-content/uploads/2020/03/National-Geographic-logo.jpg" alt="National Geographic" class="company-logo">
+                    <div class="company-name">National Geographic</div>
+                    <div class="company-description">Usa Django por su solidez, su escalabilidad para manejar alto tráfico, y, crucialmente, por la extensión GeoDjango, que le permite integrar y gestionar eficientemente todos sus mapas, datos geoespaciales</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 2rem;">
+                Django es ideal para construir sistemas de gestión de contenidos (CMS), plataformas de comercio electrónico, redes sociales, aplicaciones científicas, plataformas educativas, APIs RESTful y prácticamente cualquier tipo de aplicación web que requiera una base de datos robusta.
+            </p>
+        </div>
+    </div>
+
+
+    <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetSection = this.getAttribute('data-section');
+                
+                // Remover clase active de todos los botones y secciones
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                contentSections.forEach(section => section.classList.remove('active'));
+                
+                // Agregar clase active al botón clickeado y a su sección correspondiente
+                this.classList.add('active');
+                document.getElementById(targetSection).classList.add('active');
+                
+                // Scroll suave hacia arriba del contenido
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
